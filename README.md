@@ -5,11 +5,31 @@ A powerful Next.js application for creating stunning SVG gradient backgrounds wi
 ## Features
 
 - **Real-time Preview**: See your gradient backgrounds update instantly as you modify colors
-- **Custom Color Palettes**: Add up to 8 colors to create unique gradients
+- **Color Wheel Picker**: Interactive color wheel for intuitive color selection
+- **Free Selection Mode**: Choose any two colors freely from the color wheel
+- **Recommended Color Combinations**: Smart color recommendation system using color harmony theory
+- **Multiple Harmony Modes**:
+  - Complementary (互补色)
+  - Analogous (邻近色)
+  - Triadic (三角色)
+  - Split Complementary (分裂互补)
+  - Monochromatic (单色系)
 - **Preset Templates**: Choose from professionally designed color combinations
 - **API Integration**: Generate gradients programmatically via REST API
 - **SVG Export**: Download your creations as high-quality SVG files
 - **Responsive Design**: Works seamlessly on desktop and mobile devices
+
+## Color Recommendation Algorithm
+
+The application uses color theory principles to recommend harmonious color combinations:
+
+1. **Complementary Colors**: Colors opposite each other on the color wheel (180° offset)
+2. **Analogous Colors**: Colors adjacent to each other on the color wheel (±30° offset)
+3. **Triadic Colors**: Three colors equally spaced around the color wheel (120° offsets)
+4. **Split Complementary**: A base color plus two colors adjacent to its complement (±150° and ±210°)
+5. **Monochromatic**: Variations of a single color with different lightness values
+
+The algorithm automatically adjusts brightness to ensure good contrast and readability.
 
 ## Getting Started
 
@@ -25,6 +45,31 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Testing
+
+### Run Color Utility Tests
+
+To verify the color conversion and recommendation algorithms:
+
+```bash
+node test-color-utils.js
+```
+
+This will test:
+- Hex to RGB conversion
+- RGB to Hex conversion
+- HSL color space conversions
+- Color harmony recommendation algorithms
+- Edge case handling (black, white, grayscale)
+
+### Linting and Type Checking
+
+```bash
+npm run lint
+```
+
+## Usage
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
